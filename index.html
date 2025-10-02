@@ -1,0 +1,769 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Glow Garden - Holistic Wellness Hub</title>
+    <!-- Tailwind CSS CDN for modern, responsive styling -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Using Google Fonts for a whimsical, friendly look -->
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;700&family=Inter:wght@300;400;700&display=swap" rel="stylesheet">
+    <style>
+        /* Color Palette based on Purple Place/Wellness */
+        :root {
+            --soft-purple: #D7BDE2;
+            --pastel-pink: #FADBD8;
+            --mint-green: #D4EFDF;
+            --butter-yellow: #FEF9E7;
+            --deep-plum: #5B2C6F;
+            --berry-red: #A93226;
+            --cream-white: #FDFEFE;
+            --road-orange: #EB984E;
+            --font: 'Fredoka', cursive;
+        }
+
+        /* Applying the whimsical font globally */
+        body, .game-wrapper, button, input {
+            font-family: var(--font), 'Inter', sans-serif;
+        }
+
+        /* Custom Styles for Purple Place Aesthetic */
+        .hub-background {
+            background: linear-gradient(to bottom, var(--pastel-pink), var(--soft-purple));
+        }
+
+        .game-btn {
+            box-shadow: 0 4px 0 var(--deep-plum);
+            transition: all 0.1s ease;
+        }
+        .game-btn:active {
+            box-shadow: 0 1px 0 var(--deep-plum);
+            transform: translateY(3px);
+        }
+
+        /* Game 3 Stress Meter styling */
+        .stress-meter-gradient {
+            background: linear-gradient(to right, #82E0AA, #F5B041, #EC7063); /* Green to Red */
+        }
+        
+        /* Modal Backdrop */
+        .modal-backdrop {
+            background-color: rgba(0, 0, 0, 0.6);
+        }
+
+        /* Loading Spinner */
+        .spinner {
+            border: 4px solid rgba(255, 255, 255, 0.3);
+            border-top: 4px solid var(--deep-plum);
+            border-radius: 50%;
+            width: 30px;
+            height: 30px;
+            animation: spin 1s linear infinite;
+        }
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body class="bg-[--soft-purple] flex flex-col items-center justify-center min-h-screen p-4 md:p-8">
+
+    <!-- The main game wrapper -->
+    <div class="game-wrapper relative w-full max-w-4xl h-[calc(100vh-2rem)] max-h-[700px] hub-background rounded-3xl overflow-hidden shadow-2xl">
+
+        <!-- --- Universal Scenery --- -->
+        <div class="absolute bottom-0 w-full h-1/2 bg-[--mint-green] z-10" style="clip-path: polygon(0 30%, 100% 30%, 100% 100%, 0 100%);"></div>
+        <div class="absolute bottom-0 left-1/2 transform -translate-x-1/2 w-4/5 h-1/5 bg-[--road-orange] rounded-full z-20" style="clip-path: polygon(30% 0, 70% 0, 100% 100%, 0% 100%);"></div>
+        <h1 class="absolute top-5 w-full text-center text-5xl md:text-6xl text-[--cream-white] drop-shadow-lg z-10" style="text-shadow: 0 0 10px var(--deep-plum), 0 0 20px var(--pastel-pink);">The Glow Garden</h1>
+        
+        <!-- --- Hub Navigation (Visible by Default) --- -->
+        <div id="hub-view" class="hub-buttons absolute bottom-5 w-full flex justify-center flex-wrap p-4 z-50 active">
+            <button class="game-btn bg-[--pastel-pink] text-[--deep-plum] shadow-[0_6px_0_var(--berry-red)] m-2 px-6 py-4 rounded-xl font-bold" onclick="startGame('skin')">Skin & Care 🧖‍♀️</button>
+            <button class="game-btn bg-[--mint-green] text-[--deep-plum] shadow-[0_6px_0_var(--berry-red)] m-2 px-6 py-4 rounded-xl font-bold" onclick="startGame('movement')">Wellness & Movement 🧘‍♀️</button>
+            <button class="game-btn bg-[--soft-purple] text-[--cream-white] shadow-[0_6px_0_var(--berry-red)] m-2 px-6 py-4 rounded-xl font-bold" onclick="startGame('stress')">Mind & Sanctuary 🌸</button>
+        </div>
+        
+        <!-- --- Game Screens (Hidden until selected) --- -->
+
+        <!-- 1. The Skin Spa: Holistic Problem Solving -->
+        <div id="skin-spa-game" class="game-screen absolute top-0 left-0 w-full h-full bg-[--cream-white] z-20 hidden flex-col items-center justify-start p-6 md:p-10 overflow-y-auto">
+            <div class="w-full flex justify-between items-center mb-6 p-3 bg-[--pastel-pink] rounded-xl shadow-md sticky top-0 z-30">
+                <h2 class="text-2xl font-bold text-[--berry-red]">Skin Spa: Find the Solution</h2>
+                <button class="game-btn bg-[--butter-yellow] px-4 py-2 text-sm" onclick="showHub()">Return to Hub</button>
+            </div>
+            
+            <div class="flex flex-col md:flex-row items-center gap-8 w-full max-w-3xl">
+                <div class="w-full md:w-1/2 flex flex-col items-center">
+                    <img id="skin-issue-img" src="" alt="Skin Problem" class="w-full max-w-[250px] h-auto rounded-full object-cover shadow-lg border-4 border-[--deep-plum]">
+                    <p id="skin-prompt" class="text-xl font-semibold mt-4 text-center">Analyze the condition and choose the best approach.</p>
+                </div>
+
+                <div class="w-full md:w-1/2 flex flex-col gap-4" id="skin-options">
+                    <!-- Buttons injected by JS -->
+                </div>
+            </div>
+            
+            <div class="text-xl font-bold mt-8 text-[--deep-plum] flex flex-col items-center">
+                <div class="mb-2">Holistic Streak: <span id="skin-score">0</span></div>
+                <!-- LLM Feature 1 Button -->
+                <button id="skin-insight-btn" class="game-btn bg-[--soft-purple] text-[--cream-white] px-4 py-2 text-base hidden" onclick="getInsight()" disabled>
+                    ✨ Get Dermatologist Insight
+                </button>
+            </div>
+        </div>
+        
+        <!-- 2. Movement Mansion: Match Pose to Wellness Goal -->
+        <div id="movement-mansion-game" class="game-screen absolute top-0 left-0 w-full h-full bg-[--cream-white] z-20 hidden flex-col items-center justify-start p-6 md:p-10 overflow-y-auto">
+            <div class="w-full flex justify-between items-center mb-6 p-3 bg-[--mint-green] rounded-xl shadow-md sticky top-0 z-30">
+                <h2 class="text-2xl font-bold text-[--deep-plum]">Movement Mansion: Find the Intervention</h2>
+                <button class="game-btn bg-[--butter-yellow] px-4 py-2 text-sm" onclick="showHub()">Return to Hub</button>
+            </div>
+
+            <p class="text-2xl font-extrabold text-[--berry-red] mb-4">Current Wellness Goal: <strong id="fitness-goal"></strong></p>
+
+            <img id="pose-image" src="" alt="Wellness Activity" class="w-full max-w-sm h-auto rounded-lg shadow-xl mb-6 border-4 border-[--soft-purple]">
+            
+            <p id="pose-prompt" class="text-lg font-medium text-[--deep-plum] text-center mb-6">Which action is BEST suited for this goal?</p>
+            
+            <div class="grid grid-cols-2 gap-4 max-w-lg w-full" id="movement-options">
+                <!-- Buttons injected by JS -->
+            </div>
+            
+            <div class="text-xl font-bold mt-8 text-[--deep-plum] flex flex-col items-center">
+                <div class="mb-2">Challenge Level: <span id="movement-level">1</span></div>
+                <!-- LLM Feature 2 Button -->
+                <button id="plan-generation-btn" class="game-btn bg-[--soft-purple] text-[--cream-white] px-4 py-2 text-base hidden" onclick="generatePlan()" disabled>
+                    ✨ Generate 3-Day Plan
+                </button>
+            </div>
+        </div>
+
+        <!-- 3. Stress Sanctuary: Lower the Stress Meter -->
+        <div id="stress-sanctuary-game" class="game-screen absolute top-0 left-0 w-full h-full bg-[--cream-white] z-20 hidden flex-col items-center justify-start p-6 md:p-10 overflow-y-auto">
+            <div class="w-full flex justify-between items-center mb-8 p-3 bg-[--soft-purple] rounded-xl shadow-md sticky top-0 z-30">
+                <h2 class="text-2xl font-bold text-[--cream-white]">Stress Sanctuary: Balance the Mind</h2>
+                <div class="text-lg font-bold text-[--cream-white]">Balance Rounds: <span id="stress-rounds">0</span>/5</div>
+            </div>
+
+            <h3 class="text-2xl text-center text-[--berry-red] mb-2">Internal Harmony Meter</h3>
+            <div class="stress-meter w-4/5 max-w-lg h-8 bg-[--mint-green] rounded-full overflow-hidden mb-6 border-2 border-[--deep-plum]">
+                <div class="stress-level stress-meter-gradient h-full w-full transition-all duration-500" id="stress-level-bar"></div>
+            </div>
+            <div id="stress-status" class="text-lg font-semibold text-[--deep-plum] mb-6">Status: Calm</div>
+
+            <p id="stress-prompt" class="text-lg font-medium text-[--deep-plum] text-center mb-8">The pressure is building! Choose a coping strategy to bring the meter down.</p>
+            
+            <div class="grid grid-cols-2 md:grid-cols-3 gap-4 max-w-xl w-full" id="calm-actions">
+                <!-- Buttons injected by JS -->
+            </div>
+            <button class="game-btn bg-[--mint-green] text-[--deep-plum] px-6 py-3 mt-8" onclick="showHub()">Return to Hub</button>
+        </div>
+
+        <!-- Add this inside the game-wrapper div, before other content -->
+        <div class="absolute inset-0 opacity-10 z-0" 
+             style="background-image: url('https://www.transparenttextures.com/patterns/cubes.png');">
+        </div>
+
+    </div>
+
+    <!-- Universal LLM Modal for Insights and Plans -->
+    <div id="llm-modal" class="modal-backdrop fixed inset-0 flex items-center justify-center z-[100] hidden p-4">
+        <div class="bg-[--cream-white] rounded-xl shadow-2xl w-full max-w-xl max-h-[90vh] overflow-y-auto p-6 md:p-8 border-4 border-[--deep-plum]">
+            <h3 id="modal-title" class="text-3xl font-bold text-[--berry-red] mb-4 text-center"></h3>
+            <div id="modal-content" class="text-lg text-[--deep-plum] space-y-4">
+                <!-- Content will be injected here -->
+            </div>
+            <button class="game-btn bg-[--pastel-pink] text-[--deep-plum] w-full mt-6 py-3" onclick="closeModal()">Close</button>
+        </div>
+    </div>
+
+    <script>
+        // --- LLM API Configuration ---
+        const apiKey = "";
+        const API_MODEL = "gemini-2.5-flash-preview-05-20";
+        const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/${API_MODEL}:generateContent?key=${apiKey}`;
+
+        // --- Utility for Exponential Backoff (for robust API calls) ---
+        async function retryWithExponentialBackoff(fetcher, maxRetries = 5) {
+            for (let i = 0; i < maxRetries; i++) {
+                try {
+                    const response = await fetcher();
+                    if (!response.ok) {
+                        if (response.status === 429 && i < maxRetries - 1) {
+                            const delay = Math.pow(2, i) * 1000 + Math.random() * 1000;
+                            await new Promise(resolve => setTimeout(resolve, delay));
+                            continue;
+                        }
+                        throw new Error(`API request failed with status ${response.status}: ${response.statusText}`);
+                    }
+                    return await response.json();
+                } catch (error) {
+                    if (i === maxRetries - 1) {
+                        console.error("Max retries reached. API call failed:", error);
+                        throw new Error("Failed to connect to the wellness server.");
+                    }
+                }
+            }
+        }
+
+
+        // --- Game Data ---
+        const GAMES = {
+            HUB: 'hub-view',
+            SKIN: 'skin-spa-game',
+            MOVEMENT: 'movement-mansion-game',
+            STRESS: 'stress-sanctuary-game'
+        };
+        
+        // Define colors for JS use
+        const MINT_GREEN_HEX = '#D4EFDF'; 
+        const BERRY_RED_HEX = '#A93226'; 
+
+        // Game 1 Data: Skin Spa (Broader & Realistic)
+        const SKIN_PROBLEMS = [
+            { 
+                name: "Persistent Redness & Sensitivity", 
+                img: "https://images.unsplash.com/photo-1597214840472-94bd3efb06e7?w=300&h=300&fit=crop",
+                correctAction: "Focus on Barrier Repair (Ceramides, Diet)",
+                problemQuery: "Why is focusing on skin barrier repair and diet the best holistic approach for persistent facial redness and sensitivity?",
+                options: ["Focus on Barrier Repair (Ceramides, Diet)", "Aggressive Scrubbing 3x a week", "Layer on heavy occlusive oils immediately", "Start high-dose Retinol nightly"]
+            },
+            { 
+                name: "New, Stubborn Breakouts on Jawline", 
+                img: "https://images.unsplash.com/photo-1513165533842-641afa7b1f7e?w=300&h=300&fit=crop",
+                correctAction: "Exfoliate with BHA + Evaluate hormonal factors (Sleep/Stress)",
+                problemQuery: "Explain the connection between jawline acne, BHA exfoliation, and managing sleep or stress for long-term skin health.",
+                options: ["Exfoliate with BHA + Evaluate hormonal factors (Sleep/Stress)", "Stop all cleansing to let skin heal naturally", "Use a harsh alcohol-based toner repeatedly", "Cover up with thick, non-comedogenic foundation"]
+            },
+            { 
+                name: "Overall Dullness & Rough Texture", 
+                img: "https://images.unsplash.com/photo-1598440947619-2c35fc9aa908?w=300&h=300&fit=crop",
+                correctAction: "Introduce Gentle Weekly AHA/PHA + Increase Water Intake",
+                problemQuery: "Why is a combination of gentle AHA/PHA exfoliation and increased hydration (water intake) the most effective way to combat skin dullness and improve texture?",
+                options: ["Introduce Gentle Weekly AHA/PHA + Increase Water Intake", "Apply more SPF only (no exfoliation)", "Use a peel-off mask daily", "Switch to heavy, thick night cream only"]
+            }
+        ];
+        
+        let currentSkinProblem = null;
+        let skinScore = 0;
+
+        // Game 2 Data: Movement Mansion (Holistic Wellness)
+        const MOVEMENT_POSES = [
+            { 
+                name: "Supported Restorative Pose (Pillows)", 
+                goal: "Improve Sleep Quality / Nervous System Rest", 
+                img: "https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?w=400&h=200&fit=crop", 
+                prompt: "Use props for deep relaxation before bed." 
+            },
+            { 
+                name: "Dynamic Sun Salutations", 
+                goal: "Boost Morning Energy & Circulation", 
+                img: "https://images.unsplash.com/photo-1506126613408-eca07ce68773?w=400&h=200&fit=crop", 
+                prompt: "Full-body dynamic sequence to awaken muscles." 
+            },
+            { 
+                name: "Mindful Hydration Routine", 
+                goal: "Combat Afternoon Slump / Fatigue", 
+                img: "https://images.unsplash.com/photo-1550505095-81378a674395?w=400&h=200&fit=crop", 
+                prompt: "Maintain electrolyte and water balance." 
+            },
+            { 
+                name: "Upper Body Release (Shoulder/Neck)", 
+                goal: "Reduce Desk Tension & Headaches", 
+                img: "https://images.unsplash.com/photo-1593164842264-854604db2260?w=400&h=200&fit=crop", 
+                prompt: "Targeted stretching for computer-related tightness." 
+            }
+        ];
+
+        let currentMovementPose = null;
+        let movementLevel = 1;
+        let lastSuccessfulGoal = ""; // Stores the goal for the LLM plan
+
+        // Game 3 Data: Stress Sanctuary
+        const STRESS_ACTIONS = [
+            { name: "5-Minute Box Breathing", effect: 35 },
+            { name: "Journaling Worries (Dumping)", effect: 50 },
+            { name: "Check Phone Notifications", effect: -20 }, // Stressful action
+            { name: "Listen to a Calming Playlist", effect: 25 },
+            { name: "Take a Fast-Paced Walk", effect: 40 },
+            { name: "Isolate and Ruminate", effect: -30 }, // Stressful action
+        ];
+        
+        const STRESS_INCREASE_PER_TICK = 5;
+        let stressLevel = 0; // 0 (Calm) to 100 (Crisis)
+        let stressGameInterval = null;
+        let stressRounds = 0;
+
+
+        // --- Helper Functions ---
+        function shuffleArray(array) {
+            for (let i = array.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [array[i], array[j]] = [array[j], array[i]];
+            }
+            return array;
+        }
+        
+        // --- Modal/UI Functions ---
+        function openModal(title, content) {
+            document.getElementById('modal-title').textContent = title;
+            document.getElementById('modal-content').innerHTML = content;
+            document.getElementById('llm-modal').classList.remove('hidden');
+        }
+
+        function closeModal() {
+            document.getElementById('llm-modal').classList.add('hidden');
+            document.getElementById('modal-content').innerHTML = ''; // Clear content
+        }
+
+        function showLoading(title) {
+            const loadingHtml = `
+                <div class="flex flex-col items-center justify-center py-10">
+                    <div class="spinner mb-4"></div>
+                    <p class="text-[--deep-plum] font-semibold">Contacting the Wellness AI... please wait.</p>
+                </div>
+            `;
+            openModal(title, loadingHtml);
+        }
+
+        // --- View Controller ---
+        function showScreen(screenId) {
+            const screens = document.querySelectorAll('.game-screen, #hub-view');
+            screens.forEach(screen => {
+                screen.classList.remove('active', 'flex');
+                screen.classList.add('hidden');
+                if (screen.id === screenId) {
+                    screen.classList.remove('hidden');
+                    screen.classList.add('active', 'flex');
+                }
+            });
+        }
+
+        function showHub() {
+            if (stressGameInterval) {
+                clearInterval(stressGameInterval);
+                stressGameInterval = null;
+            }
+            showScreen(GAMES.HUB);
+        }
+
+        function startGame(gameKey) {
+            showScreen(GAMES[gameKey.toUpperCase()]);
+
+            switch (gameKey) {
+                case 'skin':
+                    initSkinSpa();
+                    break;
+                case 'movement':
+                    initMovementMansion();
+                    break;
+                case 'stress':
+                    initStressSanctuary();
+                    break;
+            }
+        }
+
+
+        // -------------------------------------------------------------------
+        // --- LLM Feature 1: Skin Spa Insight (Grounded Text Generation) ----
+        // -------------------------------------------------------------------
+        
+        function initSkinSpa() {
+            document.getElementById('skin-score').textContent = skinScore;
+            document.getElementById('skin-insight-btn').classList.add('hidden'); // Hide LLM button on new round
+            loadNewSkinProblem();
+        }
+
+        function loadNewSkinProblem() {
+             document.getElementById('skin-insight-btn').classList.add('hidden');
+            // 1. Select a random problem
+            const problemsCopy = [...SKIN_PROBLEMS];
+            currentSkinProblem = problemsCopy[Math.floor(Math.random() * problemsCopy.length)];
+
+            // 2. Set the image and prompt
+            document.getElementById('skin-issue-img').src = currentSkinProblem.img;
+            document.getElementById('skin-issue-img').onerror = function() {
+                this.src = "https://placehold.co/300x300/FADBD8/A93226?text=Issue+Image+Missing";
+            };
+            document.getElementById('skin-prompt').innerHTML = `<strong>Problem:</strong> ${currentSkinProblem.name}. <br/> Choose the MOST holistic approach.`;
+
+            // 3. Generate options
+            let options = [...currentSkinProblem.options];
+            shuffleArray(options);
+
+            const optionsDiv = document.getElementById('skin-options');
+            optionsDiv.innerHTML = options.map(action => `
+                <button class="game-btn bg-[--mint-green] w-full text-left p-3 rounded-lg text-base font-medium hover:bg-opacity-80" onclick="checkSkinProduct('${action.replace(/'/g, "\\'")}', this)">${action}</button>
+            `).join('');
+        }
+
+        function checkSkinProduct(selectedAction, buttonElement) {
+            if (!currentSkinProblem) return;
+
+            const messageElement = document.getElementById('skin-prompt');
+            const buttons = document.querySelectorAll('#skin-options button');
+            const insightBtn = document.getElementById('skin-insight-btn');
+            
+            buttons.forEach(btn => btn.disabled = true); // Disable all options
+
+            if (selectedAction === currentSkinProblem.correctAction) {
+                skinScore++;
+                messageElement.innerHTML = `✅ <strong>Correct!</strong> ${selectedAction} addresses the root cause. Now, get a deep insight!`;
+                
+                // Highlight the correct button
+                buttonElement.style.backgroundColor = MINT_GREEN_HEX;
+                buttonElement.style.borderColor = BERRY_RED_HEX;
+                
+                // Show LLM Button and enable it
+                insightBtn.classList.remove('hidden');
+                insightBtn.disabled = false;
+
+                // Set a short delay to start the next round
+                setTimeout(() => {
+                    if (insightBtn.classList.contains('hidden')) { // Only load next if user didn't hit insight
+                         loadNewSkinProblem();
+                    }
+                }, 5000); 
+
+            } else {
+                skinScore = Math.max(0, skinScore - 1); 
+                messageElement.innerHTML = `❌ <strong>Incorrect.</strong> That's an incomplete or aggressive approach. The correct holistic action is: ${currentSkinProblem.correctAction}`;
+
+                // Flash the correct answer
+                const correctButton = Array.from(buttons).find(btn => btn.textContent === currentSkinProblem.correctAction);
+                if(correctButton) {
+                    correctButton.style.border = `3px dashed ${BERRY_RED_HEX}`;
+                }
+                 setTimeout(() => {
+                    loadNewSkinProblem();
+                 }, 3000);
+            }
+            document.getElementById('skin-score').textContent = skinScore;
+        }
+
+        async function getInsight() {
+            if (!currentSkinProblem) return;
+
+            showLoading("✨ Generating Dermatologist Insight");
+            document.getElementById('skin-insight-btn').disabled = true; // Prevent multiple clicks
+
+            const systemPrompt = "You are a world-class, board-certified dermatologist and holistic wellness coach. Your tone is professional, informative, and encouraging. Provide a concise, single-paragraph explanation that clearly answers the user's query, focusing on the scientific and holistic relationship between the skin issue and the solution. You must use real-time, grounded information.";
+            const userQuery = currentSkinProblem.problemQuery;
+            
+            const payload = {
+                contents: [{ parts: [{ text: userQuery }] }],
+                tools: [{ "google_search": {} }],
+                systemInstruction: { parts: [{ text: systemPrompt }] },
+            };
+
+            try {
+                const result = await retryWithExponentialBackoff(() => fetch(apiUrl, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                }));
+                
+                let text = "Insight generation failed.";
+                let sources = [];
+                const candidate = result.candidates?.[0];
+
+                if (candidate && candidate.content?.parts?.[0]?.text) {
+                    text = candidate.content.parts[0].text;
+                    const groundingMetadata = candidate.groundingMetadata;
+                    if (groundingMetadata && groundingMetadata.groundingAttributions) {
+                        sources = groundingMetadata.groundingAttributions
+                            .map(attribution => ({
+                                uri: attribution.web?.uri,
+                                title: attribution.web?.title,
+                            }))
+                            .filter(source => source.uri && source.title);
+                    }
+                }
+                
+                showInsightModal(text, sources);
+
+            } catch (error) {
+                console.error("Gemini API Error:", error);
+                openModal("Error", `<p class="text-red-600">The connection to the AI Insight system failed. Please try again.</p>`);
+            } finally {
+                document.getElementById('skin-insight-btn').disabled = false;
+            }
+        }
+
+        function showInsightModal(text, sources) {
+            let contentHtml = `<p>${text}</p>`;
+
+            if (sources.length > 0) {
+                contentHtml += `<h4 class="font-bold mt-4 text-[--deep-plum]">Sources:</h4>`;
+                contentHtml += `<ul class="list-disc ml-5 text-sm">`;
+                sources.forEach(source => {
+                    contentHtml += `<li><a href="${source.uri}" target="_blank" class="text-blue-600 hover:underline">${source.title}</a></li>`;
+                });
+                contentHtml += `</ul>`;
+            }
+            openModal("✨ Dermatologist Insight: " + currentSkinProblem.name, contentHtml);
+            
+            // Auto-load the next round after the user closes the modal
+            document.querySelector('#llm-modal button').onclick = () => {
+                closeModal();
+                loadNewSkinProblem();
+            };
+        }
+
+        // -------------------------------------------------------------------
+        // --- LLM Feature 2: Movement Plan (Structured JSON Generation) -----
+        // -------------------------------------------------------------------
+
+        function initMovementMansion() {
+            document.getElementById('movement-level').textContent = movementLevel;
+            document.getElementById('plan-generation-btn').classList.add('hidden'); // Hide LLM button on new round
+            loadNewMovementPose();
+        }
+
+        function loadNewMovementPose() {
+            document.getElementById('plan-generation-btn').classList.add('hidden');
+            const posesCopy = shuffleArray([...MOVEMENT_POSES]);
+            
+            currentMovementPose = posesCopy[0];
+            document.getElementById('fitness-goal').textContent = currentMovementPose.goal.toUpperCase();
+            
+            const optionsDiv = document.getElementById('movement-options');
+            optionsDiv.innerHTML = '';
+
+            const options = posesCopy.slice(0, 4);
+            shuffleArray(options);
+
+            options.forEach(pose => {
+                optionsDiv.innerHTML += `
+                    <button class="game-btn bg-[--soft-purple] text-[--cream-white] p-3 rounded-lg text-base font-medium hover:bg-opacity-80" onclick="checkMovementPose('${pose.name}')">${pose.name}</button>
+                `;
+            });
+            
+            document.getElementById('pose-image').src = currentMovementPose.img;
+            document.getElementById('pose-image').onerror = function() {
+                this.src = "https://placehold.co/400x200/D7BDE2/5B2C6F?text=Image+Missing";
+            };
+            document.getElementById('pose-prompt').textContent = `Activity Description: ${currentMovementPose.prompt}`;
+        }
+
+        function checkMovementPose(selectedPose) {
+            const messageElement = document.getElementById('pose-prompt');
+            const buttons = document.querySelectorAll('#movement-options button');
+            const planBtn = document.getElementById('plan-generation-btn');
+            
+            buttons.forEach(btn => btn.disabled = true); // Disable all buttons
+            
+            if (selectedPose === currentMovementPose.name) {
+                movementLevel++;
+                lastSuccessfulGoal = currentMovementPose.goal;
+                
+                messageElement.innerHTML = `✅ <strong>Perfect Match!</strong> That is the ideal intervention for the goal. Level up! Get a personalized plan!`;
+                document.getElementById('movement-level').textContent = movementLevel;
+
+                // Show LLM Button and enable it
+                planBtn.classList.remove('hidden');
+                planBtn.disabled = false;
+                
+                // Set a short delay to start the next round
+                setTimeout(() => {
+                    if (planBtn.classList.contains('hidden')) { // Only load next if user didn't hit insight
+                         loadNewMovementPose();
+                    }
+                }, 5000); 
+
+            } else {
+                messageElement.innerHTML = `❌ <strong>Incorrect.</strong> The correct intervention is: ${currentMovementPose.name}. Try to understand the <em>function</em> of the pose.`;
+                const correctButton = document.querySelector(`#movement-options button[onclick*="'${currentMovementPose.name}'"]`);
+                if(correctButton) {
+                    correctButton.style.border = `3px solid ${BERRY_RED_HEX}`;
+                }
+                setTimeout(() => {
+                    buttons.forEach(btn => btn.disabled = false); // Re-enable for retry
+                }, 3000);
+            }
+        }
+        
+        async function generatePlan() {
+            if (!lastSuccessfulGoal) return;
+            
+            showLoading("✨ Crafting Your Personalized Plan");
+            document.getElementById('plan-generation-btn').disabled = true;
+
+            const userQuery = `Create a structured, three-day mini-wellness plan specifically focused on achieving the goal: "${lastSuccessfulGoal}". Each day should have 3 distinct, actionable steps.`;
+
+            const payload = {
+                contents: [{ parts: [{ text: userQuery }] }],
+                generationConfig: {
+                    responseMimeType: "application/json",
+                    responseSchema: {
+                        type: "ARRAY",
+                        description: "A 3-day wellness plan.",
+                        items: {
+                            type: "OBJECT",
+                            properties: {
+                                "day": { "type": "STRING", "description": "e.g., Day 1, Day 2, Day 3" },
+                                "focus": { "type": "STRING", "description": "The main focus for the day, related to the overall goal." },
+                                "activities": {
+                                    "type": "ARRAY",
+                                    "items": { "type": "STRING", "description": "Three actionable steps or activities." }
+                                }
+                            },
+                            "required": ["day", "focus", "activities"],
+                            "propertyOrdering": ["day", "focus", "activities"]
+                        }
+                    }
+                }
+            };
+
+            try {
+                const result = await retryWithExponentialBackoff(() => fetch(apiUrl, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                }));
+                
+                let jsonText = result.candidates?.[0]?.content?.parts?.[0]?.text;
+                let plan = JSON.parse(jsonText);
+
+                showPlanModal(plan, lastSuccessfulGoal);
+
+            } catch (error) {
+                console.error("Gemini API Error:", error);
+                openModal("Error", `<p class="text-red-600">The AI failed to generate the structured plan. Please check your network or try again.</p>`);
+            } finally {
+                document.getElementById('plan-generation-btn').disabled = false;
+            }
+        }
+
+        function showPlanModal(plan, goal) {
+            let contentHtml = `<p class="text-center font-semibold mb-4">Here is your 3-Day Plan to help you achieve your goal: <strong class="text-[--berry-red]">${goal}</strong></p>`;
+
+            plan.forEach(dayPlan => {
+                contentHtml += `
+                    <div class="bg-[--butter-yellow] p-4 rounded-lg shadow-inner">
+                        <h5 class="text-xl font-bold text-[--deep-plum]">${dayPlan.day} - ${dayPlan.focus}</h5>
+                        <ul class="list-disc ml-5 mt-2 text-base">
+                            ${dayPlan.activities.map(activity => `<li>${activity}</li>`).join('')}
+                        </ul>
+                    </div>
+                `;
+            });
+            
+            openModal("✨ 3-Day Wellness Plan", contentHtml);
+            
+            // Auto-load the next round after the user closes the modal
+            document.querySelector('#llm-modal button').onclick = () => {
+                closeModal();
+                loadNewMovementPose();
+            };
+        }
+
+
+        // -------------------------------------------------------------------
+        // --- Game 3: Stress Sanctuary Logic (No LLM, retained for completeness) ---
+        // -------------------------------------------------------------------
+
+        function initStressSanctuary() {
+            stressLevel = 0;
+            stressRounds = 0;
+            document.getElementById('stress-rounds').textContent = '0/5';
+            updateStressBar();
+            loadCalmActions();
+            document.getElementById('stress-status').textContent = 'Status: Calm';
+            document.getElementById('stress-prompt').textContent = 'The pressure is building! Choose a coping strategy to bring the meter down.';
+            
+            if (stressGameInterval) clearInterval(stressGameInterval);
+            stressGameInterval = setInterval(increaseStress, 1000);
+        }
+
+        function updateStressBar() {
+            const bar = document.getElementById('stress-level-bar');
+            const percentage = Math.max(0, 100 - stressLevel);
+            bar.style.width = `${percentage}%`; 
+
+            const status = document.getElementById('stress-status');
+            if (stressLevel < 30) {
+                status.textContent = 'Status: Calm';
+                status.classList.remove('text-yellow-600', 'text-red-600');
+                status.classList.add('text-[--deep-plum]');
+            } else if (stressLevel < 70) {
+                status.textContent = 'Status: Elevated';
+                status.classList.remove('text-[--deep-plum]', 'text-red-600');
+                status.classList.add('text-yellow-600');
+            } else {
+                status.textContent = 'Status: Critical!';
+                status.classList.remove('text-[--deep-plum]', 'text-yellow-600');
+                status.classList.add('text-red-600');
+            }
+        }
+
+        function increaseStress() {
+            stressLevel += STRESS_INCREASE_PER_TICK;
+            if (stressLevel >= 100) {
+                gameOverStress();
+            }
+            updateStressBar();
+        }
+        
+        function loadCalmActions() {
+            const actions = shuffleArray([...STRESS_ACTIONS]);
+            const actionsDiv = document.getElementById('calm-actions');
+            actionsDiv.innerHTML = '';
+
+            // Fix the syntax error in the forEach loop
+            actions.slice(0, 4).forEach(action => { // Added missing parentheses
+                const bgColor = action.effect > 0 ? 'bg-[--mint-green]' : 'bg-[--pastel-pink]';
+                actionsDiv.innerHTML += `
+                    <button class="game-btn ${bgColor} text-[--deep-plum] text-sm p-3 rounded-lg font-medium hover:opacity-90" 
+                        onclick="applyAction('${action.name.replace(/'/g, "\\'")}', ${action.effect})">${action.name}</button>
+                `;
+            });
+        }
+
+        function applyAction(actionName, effect) {
+            const prompt = document.getElementById('stress-prompt');
+            stressLevel = Math.min(100, Math.max(0, stressLevel - effect));
+            
+            if (effect > 0) {
+                prompt.innerHTML = `🧘‍♀️ <strong>SUCCESS!</strong> '${actionName}' reduced stress by ${effect} points. Keep going!`;
+                stressRounds++;
+                document.getElementById('stress-rounds').textContent = `${stressRounds}/5`;
+
+                if (stressRounds >= 5) {
+                    gameWinStress();
+                    return;
+                }
+            } else {
+                prompt.innerHTML = `🤯 <strong>Ouch!</strong> '${actionName}' actually <em>increased</em> your stress by ${Math.abs(effect)} points!`;
+            }
+
+            updateStressBar();
+            
+            const buttons = document.querySelectorAll('#calm-actions button');
+            buttons.forEach(btn => btn.disabled = true);
+            setTimeout(() => {
+                loadCalmActions(); 
+                buttons.forEach(btn => btn.disabled = false);
+            }, 1000);
+        }
+
+        function gameOverStress() {
+            clearInterval(stressGameInterval);
+            document.getElementById('stress-prompt').textContent = "Game Over! Your stress level reached its limit. Take a deep breath and try again!";
+            document.getElementById('calm-actions').innerHTML = `<button class="game-btn bg-[--berry-red] text-white px-6 py-3" onclick="initStressSanctuary()">Restart Game</button>`;
+        }
+        
+        function gameWinStress() {
+            clearInterval(stressGameInterval);
+            document.getElementById('stress-prompt').textContent = "YOU WON! You successfully managed your balance for 5 rounds and restored harmony!";
+            document.getElementById('calm-actions').innerHTML = `<button class="game-btn bg-[--mint-green] text-[--deep-plum] px-6 py-3" onclick="initStressSanctuary()">Play Again</button>`;
+        }
+
+        // --- Initialization ---
+        window.onload = function() {
+            showHub(); // Start at the main hub screen
+        };
+
+    </script>
+</body>
+</html>
